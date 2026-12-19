@@ -19,13 +19,13 @@ app.get("/hack", (req, res) => {
 
 // Ditto but uses sendFile
 app.get('/cat', (req, res) => {
-    res.sendFile(path.join(__dirname, "static_files", "cat.gif"));
+    res.sendFile(path.join(__dirname, "public", "cat.gif"));
 });
 
 // Access files with localhost:2003/static/..
 app.use(
-    "/static",
-    express.static(path.join(__dirname, "static_files"))
+    "/public",
+    express.static(path.join(__dirname, "public"))
 );
 
 // Post Route
